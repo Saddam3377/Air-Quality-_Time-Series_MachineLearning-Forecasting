@@ -1,4 +1,6 @@
 # 🌫️  Air-Quality-_Time-Series_MachineLearning-Forecasting
+
+
 Predicting time-series hourly **Carbon Monoxide (`CO(GT)`)** concentrations from sensors &amp; weather condition data and engineered time features—comparing **Random Forest**, **XGBoost**, and **SARIMA** on the real-world [UCI Air Quality Dataset (#360)](https://archive.ics.uci.edu/dataset/360/air+quality).
 
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
@@ -60,6 +62,7 @@ Raw UCI Data (9,358 hourly rows, Mar 2004 – Feb 2005)
    ├── 5. Feature Selection     → Drop other ground-truth targets (C6H6, NOx, NO2) to prevent data leakage
    └── 6. Chronological Split   → 80% Train (past) / 20% Test (future) — no random shuffling
 ```
+
 ## Machine Learning model performance
 
 | Model | RMSE ↓ | MAE ↓ | R² ↑ | Visual R² Performance |
@@ -68,18 +71,13 @@ Raw UCI Data (9,358 hourly rows, Mar 2004 – Feb 2005)
 | **XGBoost** | 0.741 | **0.508** | 0.694 | 🟩🟩🟩🟩🟩🟩🟩⬜⬜⬜ **69.4%** |
 | **SARIMA** | 1.300 | 1.090 | 0.060 | 🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜ **6.0%** |
 
+## Actual vs. Predicted CO(GT) — First 200 Test Hours (RandomForest Model) 
 
-## Machine Learning model performance
+<img width="1182" height="390" alt="image" src="https://github.com/user-attachments/assets/f3cceb6e-501f-4255-aa76-64aac59bf981" />
 
-| Model | RMSE ↓ | MAE ↓ | R² ↑ | Visual R² Performance |
-| :--- | :---: | :---: | :---: | :--- |
-| **Random Forest** | **0.740** | 0.524 | **0.695** | `███████░░░` 69.5% |
-| **XGBoost** | 0.741 | **0.508** | 0.694 | `███████░░░` 69.4% |
-| **SARIMA** | 1.300 | 1.090 | 0.060 | `█░░░░░░░░░` 6.0% |
+## Feature Engineering
+<img width="790" height="490" alt="image" src="https://github.com/user-attachments/assets/f9a730a9-ec09-4758-bb9d-6ca1da9d6a5e" />
 
 
 ## 🏆 Key Takeaway
 **Random Forest** (best RMSE 0.740, R² 0.695) and XGBoost (best MAE 0.508) vastly outperformed SARIMA (RMSE: 1.300, R²: 0.060) because they leverage live gas sensor and weather readings instead of relying solely on historical CO(GT) values.
-
-<img width="1182" height="390" alt="image" src="https://github.com/user-attachments/assets/e9a3ac3d-4bd1-4c9f-8a0a-4b9646cb1ffb" />
-
