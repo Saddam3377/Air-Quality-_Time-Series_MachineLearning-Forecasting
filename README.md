@@ -1,11 +1,16 @@
 # 🌫️  Air-Quality-_Time-Series_MachineLearning-Forecasting
 Predicting time-series hourly **Carbon Monoxide (`CO(GT)`)** concentrations from sensors &amp; weather condition data and engineered time features—comparing **Random Forest**, **XGBoost**, and **SARIMA** on the real-world [UCI Air Quality Dataset (#360)](https://archive.ics.uci.edu/dataset/360/air+quality).
 
-![Python](https://img.shields.io/badge/Python-3.13-blue?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458?logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-Scientific%20Computing-013243?logo=numpy&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-Plotting-11557C?logo=python&logoColor=white)
+![Seaborn](https://img.shields.io/badge/Seaborn-Visualization-4C72B0?logo=python&logoColor=white)
 ![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-ML-F7931E?logo=scikit-learn&logoColor=white)
 ![XGBoost](https://img.shields.io/badge/XGBoost-Regressor-006600)
 ![Statsmodels](https://img.shields.io/badge/Statsmodels-SARIMA-150458)
 ![License](https://img.shields.io/badge/License-MIT-green)
+
 
 ---
 ## 📌 Project Overview
@@ -55,6 +60,15 @@ Raw UCI Data (9,358 hourly rows, Mar 2004 – Feb 2005)
    ├── 5. Feature Selection     → Drop other ground-truth targets (C6H6, NOx, NO2) to prevent data leakage
    └── 6. Chronological Split   → 80% Train (past) / 20% Test (future) — no random shuffling
 ```
+
+## Machine Learning model performance
+
+| Model | RMSE ↓ | MAE ↓ | R² ↑ | Visual R² Performance |
+| :--- | :---: | :---: | :---: | :--- |
+| **Random Forest** | **0.740** | 0.524 | **0.695** | `███████░░░` 69.5% |
+| **XGBoost** | 0.741 | **0.508** | 0.694 | `███████░░░` 69.4% |
+| **SARIMA** | 1.300 | 1.090 | 0.060 | `█░░░░░░░░░` 6.0% |
+
 
 ## 🏆 Key Takeaway
 Random Forest (best RMSE 0.740, R² 0.695) and XGBoost (best MAE 0.508) vastly outperformed SARIMA (RMSE: 1.300, R²: 0.060) because they leverage live gas sensor and weather readings instead of relying solely on historical CO(GT) values.
